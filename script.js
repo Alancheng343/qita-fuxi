@@ -1089,8 +1089,7 @@
         '</p>' +
       '</section>' +
       '<section class="subject-grid">' + index.subjects.map(subjectCard).join('') + '</section>' +
-      '<footer class="page-foot muted small">题目来自学习通作业存档（内嵌在 data.js）；学习进度只写入 localStorage，不会上传。' +
-        ' <a href="admin.html">题库管理</a></footer>';
+      '<footer class="page-foot muted small">题目来自学习通作业存档（内嵌在 data.js）；学习进度只写入 localStorage，不会上传。</footer>';
 
     decorateDirectory(index, token).catch(function () {
       // 今日完成标记只是锦上添花，加载失败时保持页面原样
@@ -2678,7 +2677,7 @@
         '<p class="muted small">换手机或重装浏览器前，先导出一份 JSON；新设备上导入即可恢复进度和收藏。</p>' +
         '<div class="btn-row"><a class="btn btn-ghost" href="#/backup">备份 / 恢复</a></div>' +
       '</section>' +
-      '<p class="page-foot muted small">题库更新后，已删除题目的旧记录不会计入统计；如需清空请到题库管理页重置。</p>';
+      '<p class="page-foot muted small">题库更新后，已删除题目的旧记录不会计入统计；如需清空，可在「备份 / 恢复」页重置进度。</p>';
   }
 
   /* ====================== 错误 / 空状态 ====================== */
