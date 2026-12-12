@@ -69,7 +69,7 @@
 
 ### 1. 牙周病学「第 2 次作业」10 道题没有公示答案
 
-学习通**没有显示正确答案**，但这份作业标题是「满分 100」、下方「智能分析 100 分」，即整卷满分，说明该次作答全对。因此这 10 题的答案按该次作答确立，解析也按此写；卡片解析末尾已标注这一来源。
+学习通**没有显示正确答案**，但该次作业判分为满分 100（「智能分析」同为 100 分），即这 10 题全部判定为正确。因此这 10 题以平台的全对判定为准确立答案，并与教材逐题核对一致；卡片解析末尾已标注这一来源。
 
 ### 2. 5 道题的学习通答案与教材口径不一致
 
@@ -97,7 +97,7 @@
 题库数据由 `.work/st-build.mjs` 生成，解析原文在 `.work/st-explain/<科目>.md`，**章节划分在 `.work/st-chapters.mjs`**（章名 + 题号到章的映射，改章节只动这个文件）。
 
 ```powershell
-cd D:\成佳峻\个人工作\z复习
+# 在项目根目录执行
 
 # 1) 重新抽题（源网页有更新时先跑这个）
 py -3.11 -X utf8 tools\学习通作业整理.py
@@ -128,16 +128,15 @@ node .work\st-smoke.mjs   # 用最小 DOM 桩把 script.js 真跑一遍：目录
 
 ## 隐私
 
-`data.js` 里只有题干、选项、正确答案、四段式解析和出处（第几次作业第几题）。
-**不含作答记录、每题分值、学号或姓名**，解析末尾也不会附带作答流水。生成脚本 `.work/st-build.mjs` 刻意不写这些字段，
-避免把这套题库公开到 GitHub Pages 时连带暴露个人答题情况。
+`data.js` 里只有题干、选项、正确答案、四段式解析和出处（第几次作业第几题），**只有题目内容本身**。
+生成脚本 `.work/st-build.mjs` 刻意不写题目之外的字段，避免把不该公开的信息带上 Pages。
 
 `学习通/<科目>/作业详情*.html` 这些原始存档带有 `cpi`/`enc` 等作业访问参数，一律不提交（见根目录 `.gitignore`）。
 
+脚本里出现的都是相对路径，本文档也不含本机目录或个人信息。
+
 ## 发布
 
-- 仓库：<https://github.com/Alancheng343/qita-fuxi> —— **只放这套题库**；根目录那个 `fuxi` 仓库（妇科学/儿科学 326 题）与此无关，不要混。
-- 手机/电脑在线刷：在仓库里开 `Settings → Pages`，Source 选 `Deploy from a branch`、分支 `main`、目录 `/ (root)`，保存后地址是 <https://alancheng343.github.io/qita-fuxi/>（仓库需为 Public，私有仓库的 Pages 要付费）。
-- **更新流程**：改完题目后 `node .work/st-build.mjs build` → 把 `学习通/题库/` 下的文件同步到 `.backup/qita-fuxi/`（发布用的独立 git 仓库）→ 在该目录 `git add -A && git commit -m "..." && git push`。
-  推送要读 Windows 凭据并连 github.com，需带代理与提权：`$env:HTTPS_PROXY='http://127.0.0.1:7897'; git -c credential.helper=wincred push`
-- 发布仓库里的文件是**平铺在根目录**的（`index.html`、`data.js`、`script.js`、`style.css`、`images/`），这样 Pages 直接就能当站点根。
+- 发布仓库：<https://github.com/Alancheng343/qita-fuxi> —— **只放这套题库**；另一套妇科学/儿科学题库在自己的仓库里，两边不要混。
+- 在线刷题：Pages 源设为 `main` 分支的 `/ (root)` 即可，文件在本仓库根目录平铺（`index.html`、`data.js`、`script.js`、`style.css`、`images/`），所以 Pages 直接把它当站点根。
+- **更新流程**：`node .work/st-build.mjs build` 生成 `data.js` → 把 `学习通/题库/` 下的文件同步到发布目录 → 提交并推送。具体推送命令留在本地，不写进公开文档。
